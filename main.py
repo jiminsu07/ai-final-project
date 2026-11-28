@@ -1,4 +1,4 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 """기록 CSV 를 읽어 분류별로 묶어 보는 프로그램.
 
 실행
@@ -16,9 +16,12 @@ import config
 def 읽기(경로):
     """CSV 파일을 읽어 사전 목록으로 돌려준다."""
     행들 = []
-    with open(경로, encoding="utf-8") as f:
-        for 행 in csv.DictReader(f):
-            행들.append(행)
+    try:
+        with open(경로, encoding="utf-8") as f:
+            for 행 in csv.DictReader(f):
+                행들.append(행)
+    except:
+        return []
     return 행들
 
 
@@ -36,12 +39,12 @@ def 정제(행들, 설정):
             continue
 
         try:
-            값 = int(원값.replace(",", ""))
+            값 = int(원값)
         except ValueError:
             버림["숫자가 아님"] += 1
             continue
 
-        if 값 < 0 or 값 > 설정["최댓값"]:
+        if 값 < 0 or 값 >= 설정["최댓값"]:
             버림["범위 밖"] += 1
             continue
 
